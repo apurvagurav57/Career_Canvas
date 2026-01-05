@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Canvas - Select Your Interests</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/interests.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <script src="js/user-account.js" defer></script>
+</head>
+<body class="interests-page">
+    <header class="header">
+        <div class="user-account">
+            <div class="user-avatar"></div>
+            <div class="user-dropdown">
+                <div class="user-info">
+                    <div class="user-name"></div>
+                    <div class="user-email"></div>
+                    <div class="user-class"></div>
+                </div>
+                <div class="dropdown-menu">
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-user"></i>
+                        Profile Settings
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-cog"></i>
+                        Account Settings
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-chart-line"></i>
+                        Progress Report
+                    </a>
+                    <a href="#" onclick="logout()" class="dropdown-item">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <div class="interests-container">
+        <div class="interests-header">
+            <h1>Select Your Career Interests</h1>
+            <p>Choose the career paths that interest you to get personalized recommendations.</p>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search career paths..." class="search-input">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="selection-progress"></div>
+            </div>
+        </div>
+
+        <div class="interests-grid">
+            <div class="interest-card" data-career="software_engineering" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Software Engineering</h3>
+                    <p>Web Development, Mobile Apps, Cloud Computing</p>
+                    <div class="card-skills">
+                        <span>JavaScript</span>
+                        <span>Python</span>
+                        <span>Java</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="data_science" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Data Science</h3>
+                    <p>Data Analysis, Machine Learning, Business Intelligence</p>
+                    <div class="card-skills">
+                        <span>Python</span>
+                        <span>R</span>
+                        <span>SQL</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="cybersecurity" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Cybersecurity</h3>
+                    <p>Network Security, Ethical Hacking, Security Analysis</p>
+                    <div class="card-skills">
+                        <span>Network Security</span>
+                        <span>Ethical Hacking</span>
+                        <span>Risk Management</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="cloud_computing" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Cloud Computing</h3>
+                    <p>AWS, Azure, Google Cloud, DevOps</p>
+                    <div class="card-skills">
+                        <span>AWS</span>
+                        <span>Azure</span>
+                        <span>DevOps</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="ai_ml" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="card-content">
+                    <h3>AI & Machine Learning</h3>
+                    <p>Deep Learning, Neural Networks, Computer Vision</p>
+                    <div class="card-skills">
+                        <span>TensorFlow</span>
+                        <span>PyTorch</span>
+                        <span>Computer Vision</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="blockchain" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-link"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Blockchain</h3>
+                    <p>Smart Contracts, Cryptocurrency, DApps</p>
+                    <div class="card-skills">
+                        <span>Solidity</span>
+                        <span>Web3</span>
+                        <span>Smart Contracts</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="digital_marketing" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Digital Marketing</h3>
+                    <p>SEO, Social Media, Content Strategy</p>
+                    <div class="card-skills">
+                        <span>SEO</span>
+                        <span>Social Media</span>
+                        <span>Content Marketing</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="ui_ux_design" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <div class="card-content">
+                    <h3>UI/UX Design</h3>
+                    <p>User Interface, User Experience, Prototyping</p>
+                    <div class="card-skills">
+                        <span>Figma</span>
+                        <span>Adobe XD</span>
+                        <span>Prototyping</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="mobile_development" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Mobile Development</h3>
+                    <p>iOS, Android, Cross-platform Apps</p>
+                    <div class="card-skills">
+                        <span>React Native</span>
+                        <span>Flutter</span>
+                        <span>Swift</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="game_development" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Game Development</h3>
+                    <p>Unity, Unreal Engine, Game Design</p>
+                    <div class="card-skills">
+                        <span>Unity</span>
+                        <span>Unreal Engine</span>
+                        <span>C#</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="web_development" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Web Development</h3>
+                    <p>Frontend, Backend, Full Stack</p>
+                    <div class="card-skills">
+                        <span>React</span>
+                        <span>Node.js</span>
+                        <span>MongoDB</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="devops" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div class="card-content">
+                    <h3>DevOps</h3>
+                    <p>CI/CD, Infrastructure, Automation</p>
+                    <div class="card-skills">
+                        <span>Docker</span>
+                        <span>Kubernetes</span>
+                        <span>Jenkins</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="civil_services" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Civil Services</h3>
+                    <p>Public Administration, Policy Making, Governance</p>
+                    <div class="card-skills">
+                        <span>Public Policy</span>
+                        <span>Administration</span>
+                        <span>Governance</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="classical_music" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Classical Music</h3>
+                    <p>Performance, Composition, Music Theory</p>
+                    <div class="card-skills">
+                        <span>Performance</span>
+                        <span>Composition</span>
+                        <span>Music Theory</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="dance" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-running"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Dance</h3>
+                    <p>Classical, Contemporary, Choreography</p>
+                    <div class="card-skills">
+                        <span>Performance</span>
+                        <span>Choreography</span>
+                        <span>Teaching</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="journalism" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Journalism</h3>
+                    <p>News Reporting, Investigative Journalism, Media</p>
+                    <div class="card-skills">
+                        <span>Writing</span>
+                        <span>Research</span>
+                        <span>Media Ethics</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="architecture" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Architecture</h3>
+                    <p>Building Design, Urban Planning, Interior Design</p>
+                    <div class="card-skills">
+                        <span>AutoCAD</span>
+                        <span>3D Modeling</span>
+                        <span>Design</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="psychology" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Psychology</h3>
+                    <p>Clinical, Counseling, Research</p>
+                    <div class="card-skills">
+                        <span>Counseling</span>
+                        <span>Research</span>
+                        <span>Analysis</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="fashion_design" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-tshirt"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Fashion Design</h3>
+                    <p>Clothing Design, Textiles, Fashion Marketing</p>
+                    <div class="card-skills">
+                        <span>Design</span>
+                        <span>Pattern Making</span>
+                        <span>Fashion Marketing</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="photography" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Photography</h3>
+                    <p>Portrait, Landscape, Commercial</p>
+                    <div class="card-skills">
+                        <span>Photo Editing</span>
+                        <span>Composition</span>
+                        <span>Lighting</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="culinary_arts" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Culinary Arts</h3>
+                    <p>Chef, Food Science, Restaurant Management</p>
+                    <div class="card-skills">
+                        <span>Cooking</span>
+                        <span>Menu Planning</span>
+                        <span>Food Safety</span>
+                    </div>
+                </div>
+            </div>
+            <div class="interest-card" data-career="sports" onclick="toggleInterest(this)">
+                <div class="card-icon">
+                    <i class="fas fa-futbol"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Sports</h3>
+                    <p>Athletics, Coaching, Sports Management</p>
+                    <div class="card-skills">
+                        <span>Training</span>
+                        <span>Coaching</span>
+                        <span>Sports Science</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="selected-interests">
+            <h2>Your Selected Interests</h2>
+            <div id="selected-interests-container"></div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="saveInterests()">
+                <i class="fas fa-save"></i> Save & Continue
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let selectedInterests = new Set();
+
+        function toggleInterest(card) {
+            const career = card.dataset.career;
+            if (selectedInterests.has(career)) {
+                selectedInterests.delete(career);
+                card.classList.remove('selected');
+            } else {
+                selectedInterests.add(career);
+                card.classList.add('selected');
+            }
+            updateSelectedInterests();
+            updateProgressBar();
+        }
+
+        function updateProgressBar() {
+            const progress = (selectedInterests.size / 12) * 100;
+            document.getElementById('selection-progress').style.width = `${progress}%`;
+        }
+
+        function updateSelectedInterests() {
+            const container = document.getElementById('selected-interests-container');
+            container.innerHTML = Array.from(selectedInterests).map(career => `
+                <div class="selected-interest">
+                    <span>${career.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}</span>
+                    <button onclick="removeInterest('${career}')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function removeInterest(career) {
+            selectedInterests.delete(career);
+            document.querySelector(`[data-career="${career}"]`).classList.remove('selected');
+            updateSelectedInterests();
+            updateProgressBar();
+        }
+
+        async function saveInterests() {
+            if (selectedInterests.size === 0) {
+                alert('Please select at least one career interest');
+                return;
+            }
+
+            try {
+                const userId = localStorage.getItem('userId');
+                if (!userId) {
+                    alert('User not found. Please login again.');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                // Save to database
+                const response = await fetch('/api/interests', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        userId: userId,
+                        interests: Array.from(selectedInterests)
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to save interests');
+                }
+
+                // Save to localStorage
+                const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+                userData.interests = Array.from(selectedInterests);
+                localStorage.setItem('userData', JSON.stringify(userData));
+                localStorage.setItem('selectedInterests', JSON.stringify(Array.from(selectedInterests)));
+
+                // Redirect to dashboard
+                window.location.href = 'dashboard.html';
+            } catch (error) {
+                console.error('Error saving interests:', error);
+                alert('Failed to save interests. Please try again.');
+            }
+        }
+
+        // Initialize selected interests from localStorage if they exist
+        document.addEventListener('DOMContentLoaded', () => {
+            const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            if (userData.interests) {
+                userData.interests.forEach(career => {
+                    selectedInterests.add(career);
+                    const card = document.querySelector(`[data-career="${career}"]`);
+                    if (card) {
+                        card.classList.add('selected');
+                    }
+                });
+                updateSelectedInterests();
+                updateProgressBar();
+            }
+        });
+
+        // Add search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.interest-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                const skills = Array.from(card.querySelectorAll('.card-skills span'))
+                    .map(span => span.textContent.toLowerCase());
+                
+                if (title.includes(searchTerm) || 
+                    description.includes(searchTerm) || 
+                    skills.some(skill => skill.includes(searchTerm))) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

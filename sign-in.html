@@ -1,0 +1,145 @@
+function validateForm() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const interests = document.querySelectorAll('input[name="interests"]:checked');
+    
+    let isValid = true;
+    let errorMessage = '';
+
+    // Validate first name (strictly only alphabets)
+    if (!firstName) {
+        isValid = false;
+        errorMessage += 'First name is required\n';
+    } else if (!/^[A-Za-z]+$/.test(firstName)) {
+        isValid = false;
+        errorMessage += 'First name can only contain letters (no spaces, numbers, or special characters)\n';
+    }
+
+    // Validate last name (strictly only alphabets)
+    if (!lastName) {
+        isValid = false;
+        errorMessage += 'Last name is required\n';
+    } else if (!/^[A-Za-z]+$/.test(lastName)) {
+        isValid = false;
+        errorMessage += 'Last name can only contain letters (no spaces, numbers, or special characters)\n';
+    }
+
+    // Validate email
+    if (!email) {
+        isValid = false;
+        errorMessage += 'Email is required\n';
+    } else if (!isValidEmail(email)) {
+        isValid = false;
+        errorMessage += 'Please enter a valid email address\n';
+    }
+
+    // Validate password
+    if (!password) {
+        isValid = false;
+        errorMessage += 'Password is required\n';
+    } else if (password.length < 8) {
+        isValid = false;
+        errorMessage += 'Password must be at least 8 characters long\n';
+    }
+
+    // Validate confirm password
+    if (!confirmPassword) {
+        isValid = false;
+        errorMessage += 'Please confirm your password\n';
+    } else if (password !== confirmPassword) {
+        isValid = false;
+        errorMessage += 'Passwords do not match\n';
+    }
+
+    // Validate interests
+    if (interests.length === 0) {
+        isValid = false;
+        errorMessage += 'Please select at least one career interest\n';
+    }
+
+    if (!isValid) {
+        alert(errorMessage);
+    }
+
+    return isValid;
+}
+
+// Add real-time validation for first name
+document.getElementById('firstName').addEventListener('input', function(e) {
+    const value = e.target.value;
+    // Remove any non-alphabet characters immediately
+    e.target.value = value.replace(/[^A-Za-z]/g, '');
+    if (value !== e.target.value) {
+        this.setCustomValidity('First name can only contain letters');
+    } else {
+        this.setCustomValidity('');
+    }
+});
+
+// Add real-time validation for last name
+document.getElementById('lastName').addEventListener('input', function(e) {
+    const value = e.target.value;
+    // Remove any non-alphabet characters immediately
+    e.target.value = value.replace(/[^A-Za-z]/g, '');
+    if (value !== e.target.value) {
+        this.setCustomValidity('Last name can only contain letters');
+    } else {
+        this.setCustomValidity('');
+    }
+});
+
+            <div class="form-group">
+                <label for="firstName">First Name:</label>
+                <input type="text" id="firstName" name="firstName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Last Name:</label>
+                <input type="text" id="lastName" name="lastName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+            </div>
+
+            <div class="form-group">
+                <label for="education">Current Education Level:</label>
+                <select id="education" name="education" required>
+                    <option value="">Select Education Level</option>
+                    <option value="below_12th">Below 12th</option>
+                    <option value="12th">12th</option>
+                    <option value="above_12th">Above 12th</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Career Interests:</label>
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" name="interests" value="software_engineering"> Software Engineering
+                    </label>
+                    <label>
+                        <input type="checkbox" name="interests" value="data_science"> Data Science
+                    </label>
+                    <label>
+                        <input type="checkbox" name="interests" value="cybersecurity"> Cybersecurity
+                    </label>
+                    <label>
+                        <input type="checkbox" name="interests" value="cloud_computing"> Cloud Computing
+                    </label>
+                </div>
+            </div> 

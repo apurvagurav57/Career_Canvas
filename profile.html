@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Canvas - Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <nav class="dashboard-nav">
+        <div class="nav-brand">
+            <i class="fas fa-palette"></i>
+            <span>Career Canvas</span>
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="roadmap.html"><i class="fas fa-road"></i> Roadmap</a>
+            <a href="#" onclick="toggleProfile()" class="profile-toggle">
+                <i class="fas fa-user"></i> Profile
+                <i class="fas fa-chevron-down"></i>
+            </a>
+            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    <div class="profile-dropdown" id="profileDropdown">
+        <div class="profile-header">
+            <h2><i class="fas fa-user-circle"></i> Profile Details</h2>
+            <button class="edit-profile-btn" onclick="toggleEditMode()">
+                <i class="fas fa-edit"></i> Edit Profile
+            </button>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-section">
+                <h3>Personal Information</h3>
+                <div class="profile-info">
+                    <div class="info-group">
+                        <label>First Name:</label>
+                        <span id="firstName">Loading...</span>
+                    </div>
+                    <div class="info-group">
+                        <label>Last Name:</label>
+                        <span id="lastName">Loading...</span>
+                    </div>
+                    <div class="info-group">
+                        <label>Email:</label>
+                        <span id="email">Loading...</span>
+                    </div>
+                    <div class="info-group">
+                        <label>Education Level:</label>
+                        <span id="education">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h3>Career Interests</h3>
+                <div class="career-interests" id="careerInterests">
+                    <!-- Career interests will be displayed here -->
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h3>Progress Overview</h3>
+                <div class="progress-overview">
+                    <div class="progress-item">
+                        <i class="fas fa-certificate"></i>
+                        <span>Certificates Earned: <span id="certificatesCount">0</span></span>
+                    </div>
+                    <div class="progress-item">
+                        <i class="fas fa-tasks"></i>
+                        <span>Tasks Completed: <span id="tasksCount">0</span></span>
+                    </div>
+                    <div class="progress-item">
+                        <i class="fas fa-star"></i>
+                        <span>Achievement Points: <span id="pointsCount">0</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to load user profile data
+        function loadProfileData() {
+            const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            
+            // Update personal information
+            document.getElementById('firstName').textContent = userData.firstName || 'Not set';
+            document.getElementById('lastName').textContent = userData.lastName || 'Not set';
+            document.getElementById('email').textContent = userData.email || 'Not set';
+            document.getElementById('education').textContent = userData.education || 'Not set';
+
+            // Update career interests
+            const interestsContainer = document.getElementById('careerInterests');
+            if (userData.interests && userData.interests.length > 0) {
+                interestsContainer.innerHTML = userData.interests.map(career => `
+                    <div class="career-tag">
+                        <i class="fas fa-check-circle"></i>
+                        ${career.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                    </div>
+                `).join('');
+            } else {
+                interestsContainer.innerHTML = '<p class="no-interests">No career interests selected</p>';
+            }
+
+            // Update progress
+            document.getElementById('certificatesCount').textContent = '0';
+            document.getElementById('tasksCount').textContent = '0';
+            document.getElementById('pointsCount').textContent = '0';
+        }
+
+        // Function to toggle profile dropdown
+        function toggleProfile() {
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.toggle('show');
+            const chevron = document.querySelector('.profile-toggle .fa-chevron-down');
+            chevron.style.transform = dropdown.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0)';
+        }
+
+        // Function to toggle edit mode
+        function toggleEditMode() {
+            alert('Edit mode will be implemented in the next update');
+        }
+
+        // Function to handle logout
+        function logout() {
+            localStorage.removeItem('userData');
+            window.location.href = 'index.html';
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('profileDropdown');
+            const profileToggle = document.querySelector('.profile-toggle');
+            
+            if (!profileToggle.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('show');
+                document.querySelector('.profile-toggle .fa-chevron-down').style.transform = 'rotate(0)';
+            }
+        });
+
+        // Initialize profile data
+        document.addEventListener('DOMContentLoaded', loadProfileData);
+    </script>
+
+    <style>
+        .profile-dropdown {
+            position: fixed;
+            top: 60px;
+            right: 20px;
+            width: 400px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            transform: translateY(-20px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .profile-dropdown.show {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-header h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .profile-toggle {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .profile-toggle .fa-chevron-down {
+            transition: transform 0.3s ease;
+        }
+
+        .profile-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-section h3 {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .profile-info {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .info-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .info-group label {
+            font-weight: 500;
+            min-width: 100px;
+            color: #666;
+        }
+
+        .info-group span {
+            color: #333;
+        }
+
+        .progress-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .progress-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem;
+            background: #f5f5f5;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .progress-item i {
+            color: #4CAF50;
+        }
+
+        .career-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.8rem;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 20px;
+            margin: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .no-interests {
+            color: #666;
+            font-style: italic;
+        }
+
+        .edit-profile-btn {
+            padding: 0.4rem 0.8rem;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .edit-profile-btn:hover {
+            background: #45a049;
+        }
+
+        @media (max-width: 768px) {
+            .profile-dropdown {
+                width: 90%;
+                right: 5%;
+            }
+
+            .progress-overview {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html> 

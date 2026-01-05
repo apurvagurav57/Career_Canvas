@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Canvas - Your Roadmap</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/roadmap.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="js/user-account.js" defer></script>
+</head>
+<body class="roadmap-page">
+    <header class="header">
+        <div class="user-account">
+            <div class="user-avatar"></div>
+            <div class="user-dropdown">
+                <div class="user-info">
+                    <div class="user-name"></div>
+                    <div class="user-email"></div>
+                    <div class="user-class"></div>
+                </div>
+                <div class="dropdown-menu">
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-user"></i>
+                        Profile Settings
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-cog"></i>
+                        Account Settings
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-chart-line"></i>
+                        Progress Report
+                    </a>
+                    <a href="#" onclick="logout()" class="dropdown-item">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="roadmap-container">
+        <div class="roadmap-header">
+            <h1>Your Journey</h1>
+            <div class="progress-overview">
+                <div class="progress-bar">
+                    <div class="progress" id="overall-progress"></div>
+                </div>
+                <span class="progress-text">Your Progress: <span id="progress-percentage">0</span>%</span>
+            </div>
+        </div>
+
+        <div class="road">
+            <!-- Foundation Stop -->
+            <div class="road-stop foundation-stop">
+                <div class="stop-content">
+                    <div class="stop-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Foundation</h3>
+                    <div class="stop-details">
+                        <h4>Required Courses</h4>
+                        <div class="blocks-container" id="foundation-courses">
+                            <!-- Course blocks will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Skills Stop -->
+            <div class="road-stop core-skills-stop">
+                <div class="stop-content">
+                    <div class="stop-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Core Skills</h3>
+                    <div class="stop-details">
+                        <h4>Certifications</h4>
+                        <div class="blocks-container" id="core-certifications">
+                            <!-- Certification blocks will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practical Experience Stop -->
+            <div class="road-stop experience-stop">
+                <div class="stop-content">
+                    <div class="stop-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Practical Experience</h3>
+                    <div class="stop-details">
+                        <h4>Internships</h4>
+                        <div class="blocks-container" id="experience-internships">
+                            <!-- Internship blocks will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Skills Stop -->
+            <div class="road-stop advanced-stop">
+                <div class="stop-content">
+                    <div class="stop-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Advanced Skills</h3>
+                    <div class="stop-details">
+                        <h4>Advanced Courses</h4>
+                        <div class="blocks-container" id="advanced-courses">
+                            <!-- Advanced course blocks will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Upload Modal -->
+    <div id="certificate-modal" class="modal">
+        <div class="modal-content">
+            <div class="certificate-content">
+                <h2>Upload Certificate</h2>
+                <p id="certificate-title"></p>
+                <form id="certificate-form">
+                    <div class="file-input-container">
+                        <input type="file" id="certificate-file" accept=".pdf,.jpg,.jpeg,.png" required>
+                        <label for="certificate-file" class="file-label">
+                            <i class="fas fa-upload"></i>
+                            Choose File
+                        </label>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn-primary">Upload</button>
+                        <button type="button" class="btn-secondary" onclick="closeCertificateModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="success-content">
+                <i class="fas fa-star success-icon"></i>
+                <h2>Congratulations!</h2>
+                <p>You've reached a new milestone!</p>
+                <button onclick="closeSuccessModal()">Continue Journey</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Career data object
+        const careerData = {
+            software_engineering: {
+                courses: [
+                    {
+                        title: "Complete Web Development Bootcamp",
+                        duration: "6 months",
+                        level: "Beginner",
+                        link: "https://www.udemy.com/course/the-complete-web-development-bootcamp/"
+                    },
+                    {
+                        title: "Advanced JavaScript Concepts",
+                        duration: "3 months",
+                        level: "Advanced",
+                        link: "https://www.udemy.com/course/advanced-javascript-concepts/"
+                    }
+                ],
+                certifications: [
+                    {
+                        title: "AWS Certified Solutions Architect",
+                        duration: "3 months",
+                        level: "Professional",
+                        link: "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+                    }
+                ],
+                internships: [
+                    {
+                        title: "Software Development Intern",
+                        duration: "3 months",
+                        company: "Google",
+                        link: "https://careers.google.com/students-and-grads/"
+                    }
+                ]
+            },
+            data_science: {
+                courses: [
+                    {
+                        title: "Data Science Fundamentals",
+                        duration: "4 months",
+                        level: "Beginner",
+                        link: "https://www.coursera.org/specializations/data-science-fundamentals"
+                    }
+                ],
+                certifications: [
+                    {
+                        title: "IBM Data Science Professional Certificate",
+                        duration: "3 months",
+                        level: "Professional",
+                        link: "https://www.coursera.org/professional-certificates/ibm-data-science"
+                    }
+                ],
+                internships: [
+                    {
+                        title: "Data Science Intern",
+                        duration: "3 months",
+                        company: "Microsoft",
+                        link: "https://careers.microsoft.com/students/us/en"
+                    }
+                ]
+            }
+        };
+
+        // Load journey state
+        document.addEventListener('DOMContentLoaded', () => {
+            const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            const completedTasks = JSON.parse(localStorage.getItem('completedTasks') || '[]');
+            
+            // Update progress
+            updateProgress(completedTasks);
+            
+            // Populate roadmap stops with career data
+            populateRoadmapStops(userData.interests);
+        });
+
+        // Function to create a block element
+        function createBlock(title, duration, link, type, id) {
+            const completedTasks = JSON.parse(localStorage.getItem('completedTasks') || '[]');
+            const isCompleted = completedTasks.includes(id);
+
+            return `
+                <div class="block ${isCompleted ? 'completed' : ''}" data-id="${id}">
+                    <div class="block-header">
+                        <h4>${title}</h4>
+                        <div class="duration">${duration}</div>
+                    </div>
+                    <div class="block-content">
+                        <a href="${link}" target="_blank" class="block-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            Visit Official Site
+                        </a>
+                        ${isCompleted ? `
+                            <div class="completed-badge">
+                                <i class="fas fa-check-circle"></i>
+                                Certificate Uploaded
+                            </div>
+                        ` : `
+                            <a href="certificate-upload.html?blockId=${id}&type=${type}&title=${encodeURIComponent(title)}" class="add-certificate-btn">
+                                <i class="fas fa-plus-circle"></i>
+                                Add Certificate
+                            </a>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Function to populate roadmap stops with career data
+        function populateRoadmapStops(interests) {
+            if (!interests || interests.length === 0) {
+                // If no interests selected, show a message
+                const containers = document.querySelectorAll('.blocks-container');
+                containers.forEach(container => {
+                    container.innerHTML = '<p class="no-data">Please select your career interests first</p>';
+                });
+                return;
+            }
+
+            // Get career data for the first selected interest
+            const career = interests[0];
+            const careerInfo = careerData[career];
+
+            if (!careerInfo) {
+                // If no career data found, show a message
+                const containers = document.querySelectorAll('.blocks-container');
+                containers.forEach(container => {
+                    container.innerHTML = '<p class="no-data">Career data not available</p>';
+                });
+                return;
+            }
+
+            // Populate foundation courses
+            const foundationCourses = document.getElementById('foundation-courses');
+            foundationCourses.innerHTML = careerInfo.courses
+                .filter(course => course.level === 'Beginner')
+                .map(course => createBlock(
+                    course.title,
+                    course.duration,
+                    course.link,
+                    'course',
+                    `foundation-${course.title.toLowerCase().replace(/\s+/g, '-')}`
+                )).join('');
+
+            // Populate core certifications
+            const coreCertifications = document.getElementById('core-certifications');
+            coreCertifications.innerHTML = careerInfo.certifications
+                .filter(cert => cert.level === 'Professional')
+                .map(cert => createBlock(
+                    cert.title,
+                    cert.duration,
+                    cert.link,
+                    'certification',
+                    `core-${cert.title.toLowerCase().replace(/\s+/g, '-')}`
+                )).join('');
+
+            // Populate internships
+            const experienceInternships = document.getElementById('experience-internships');
+            experienceInternships.innerHTML = careerInfo.internships
+                .map(internship => createBlock(
+                    internship.title,
+                    internship.duration,
+                    internship.link,
+                    'internship',
+                    `internship-${internship.title.toLowerCase().replace(/\s+/g, '-')}`
+                )).join('');
+
+            // Populate advanced courses
+            const advancedCourses = document.getElementById('advanced-courses');
+            advancedCourses.innerHTML = careerInfo.courses
+                .filter(course => course.level === 'Advanced')
+                .map(course => createBlock(
+                    course.title,
+                    course.duration,
+                    course.link,
+                    'course',
+                    `advanced-${course.title.toLowerCase().replace(/\s+/g, '-')}`
+                )).join('');
+        }
+
+        // Update overall progress
+        function updateProgress(completedTasks) {
+            const totalTasks = document.querySelectorAll('.block').length;
+            const progress = (completedTasks.length / totalTasks) * 100;
+            
+            document.getElementById('overall-progress').style.width = `${progress}%`;
+            document.getElementById('progress-percentage').textContent = Math.round(progress);
+        }
+
+        // Certificate Modal Functions
+        let currentBlockId = null;
+
+        function openCertificateModal(blockId, title) {
+            currentBlockId = blockId;
+            document.getElementById('certificate-title').textContent = title;
+            document.getElementById('certificate-modal').style.display = 'block';
+        }
+
+        function closeCertificateModal() {
+            document.getElementById('certificate-modal').style.display = 'none';
+            document.getElementById('certificate-form').reset();
+        }
+
+        // Handle certificate upload
+        document.getElementById('certificate-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const file = document.getElementById('certificate-file').files[0];
+            if (!file) return;
+
+            // Here you would typically upload the file to a server
+            // For now, we'll just mark the task as completed
+            const completedTasks = JSON.parse(localStorage.getItem('completedTasks') || '[]');
+            if (!completedTasks.includes(currentBlockId)) {
+                completedTasks.push(currentBlockId);
+                localStorage.setItem('completedTasks', JSON.stringify(completedTasks));
+                
+                // Update UI
+                const block = document.querySelector(`[data-id="${currentBlockId}"]`);
+                block.classList.add('completed');
+                block.querySelector('.attach-certificate').replaceWith(`
+                    <div class="completed-badge">
+                        <i class="fas fa-check-circle"></i>
+                        Completed
+                    </div>
+                `);
+                
+                // Update progress
+                updateProgress(completedTasks);
+                
+                // Show success message
+                showSuccessMessage();
+            }
+
+            closeCertificateModal();
+        });
+
+        // Show success message
+        function showSuccessMessage() {
+            const modal = document.getElementById('success-modal');
+            modal.style.display = 'block';
+        }
+
+        // Close success message
+        function closeSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            modal.style.display = 'none';
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const certificateModal = document.getElementById('certificate-modal');
+            const successModal = document.getElementById('success-modal');
+            if (event.target == certificateModal) {
+                closeCertificateModal();
+            }
+            if (event.target == successModal) {
+                closeSuccessModal();
+            }
+        }
+    </script>
+
+    <style>
+        .no-data {
+            color: #a8e6cf;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .add-certificate-btn {
+            background: rgba(108, 92, 231, 0.2);
+            color: #6c5ce7;
+            border: 1px solid #6c5ce7;
+            padding: 0.6rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .add-certificate-btn:hover {
+            background: rgba(108, 92, 231, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .add-certificate-btn i {
+            font-size: 1rem;
+        }
+    </style>
+</body>
+</html> 

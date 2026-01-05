@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Canvas - Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="js/user-account.js" defer></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/dashboard.js"></script>
+</head>
+<body class="dashboard-page">
+    <nav class="dashboard-nav">
+        <div class="nav-brand">
+            <i class="fas fa-palette"></i>
+            <span>Career Canvas</span>
+        </div>
+        <div class="nav-links">
+            <a href="roadmap.html" class="active"><i class="fas fa-road"></i> Journey</a>
+            <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="selected-careers">
+            <h2><i class="fas fa-star"></i> Your Career Roadmap</h2>
+            <div class="career-tags" id="selected-careers-container">
+                <!-- Selected careers will be displayed here -->
+            </div>
+        </div>
+
+        <div class="career-sections">
+            <section class="career-section">
+                <h2><i class="fas fa-file-alt"></i> Required Examinations</h2>
+                <div class="career-grid" id="exams-container">
+                    <!-- Exam cards will be displayed here -->
+                </div>
+            </section>
+
+            <section class="career-section">
+                <h2><i class="fas fa-graduation-cap"></i> Recommended Courses</h2>
+                <div class="career-grid" id="courses-container">
+                    <!-- Course cards will be displayed here -->
+                </div>
+            </section>
+
+            <section class="career-section">
+                <h2><i class="fas fa-briefcase"></i> Internship Opportunities</h2>
+                <div class="career-grid" id="internships-container">
+                    <!-- Internship cards will be displayed here -->
+                </div>
+            </section>
+
+            <section class="career-section">
+                <h2><i class="fas fa-certificate"></i> Professional Certifications</h2>
+                <div class="career-grid" id="certifications-container">
+                    <!-- Certification cards will be displayed here -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Modal for detailed information -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="js/api-integration.js"></script>
+    <script>
+        // Function to display selected careers
+        function displaySelectedCareers() {
+            const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            const container = document.getElementById('selected-careers-container');
+            
+            if (userData.interests && userData.interests.length > 0) {
+                container.innerHTML = userData.interests.map(career => `
+                    <div class="career-tag">
+                        <i class="fas fa-check-circle"></i>
+                        ${career.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<p class="no-careers">No careers selected. Please go back to interests page.</p>';
+            }
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+            displaySelectedCareers();
+            loadCareerData();
+        });
+
+        // Modal functionality
+        const modal = document.getElementById('details-modal');
+        const closeBtn = document.getElementsByClassName('close')[0];
+
+        window.showDetails = function(type, item) {
+            modal.style.display = 'block';
+            const content = document.getElementById('modal-content');
+            
+            let details = '';
+            switch(type) {
+                case 'exam':
+                    details = `
+                        <h3>${item.name}</h3>
+                        <p><strong>Provider:</strong> ${item.provider}</p>
+                        <p><strong>Duration:</strong> ${item.duration}</p>
+                        <p><strong>Level:</strong> ${item.level}</p>
+                        ${item.description ? `<p><strong>Description:</strong> ${item.description}</p>` : ''}
+                        ${item.eligibility ? `<p><strong>Eligibility:</strong> ${item.eligibility}</p>` : ''}
+                        ${item.subjects ? `<p><strong>Subjects:</strong> ${item.subjects.join(', ')}</p>` : ''}
+                        ${item.examDate ? `<p><strong>Exam Date:</strong> ${item.examDate}</p>` : ''}
+                        ${item.applicationFee ? `<p><strong>Application Fee:</strong> ${item.applicationFee}</p>` : ''}
+                        ${item.validity ? `<p><strong>Validity:</strong> ${item.validity}</p>` : ''}
+                    `;
+                    break;
+                case 'course':
+                    details = `
+                        <h3>${item.title}</h3>
+                        <p><strong>Provider:</strong> ${item.provider}</p>
+                        <p><strong>Duration:</strong> ${item.duration}</p>
+                        <p><strong>Level:</strong> ${item.level}</p>
+                        ${item.description ? `<p><strong>Description:</strong> ${item.description}</p>` : ''}
+                    `;
+                    break;
+                case 'internship':
+                    details = `
+                        <h3>${item.title}</h3>
+                        <p><strong>Company:</strong> ${item.company}</p>
+                        <p><strong>Location:</strong> ${item.location}</p>
+                        <p><strong>Duration:</strong> ${item.duration}</p>
+                        ${item.description ? `<p><strong>Description:</strong> ${item.description}</p>` : ''}
+                    `;
+                    break;
+                case 'certification':
+                    details = `
+                        <h3>${item.title}</h3>
+                        <p><strong>Provider:</strong> ${item.provider}</p>
+                        <p><strong>Duration:</strong> ${item.duration}</p>
+                        <p><strong>Level:</strong> ${item.level}</p>
+                        ${item.description ? `<p><strong>Description:</strong> ${item.description}</p>` : ''}
